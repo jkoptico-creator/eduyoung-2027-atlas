@@ -1,0 +1,123 @@
+EDUYOUNG 2027 / CONCEPT B "ATLAS" / IA + WIREFRAME (ASCII, B&W)
+Skills: information-architecture (site map, nav model, hierarchy, flows) + wireframe (options compared, annotations)
+Date 2026-12-09
+
+=====================================================================
+0. LAYOUT OPTIONS COMPARED (wireframe skill: 1 safe + exploratory)
+=====================================================================
+ opt | name               | idea                                              | fit to premise | score
+ 1   | Safe: chat + map   | chat column left, static option map right          | map is decor; AI not on surface     | 2/5
+ 2   | Centre node        | question card pinned to world origin, replies     | AI = surface centre; nodes bloom;   | 5/5 <- chosen
+     |                    | bloom as nodes, route drawn on a time axis below  | list view = same content linear     |
+ 3   | Split list|surface | list left, surface right, synced                  | safe, but halves the surface and    | 3/5
+     |                    |                                                   | turns it into an illustration       |
+Decision: option 2 on desktop; option 3's list becomes the always-available LIST VIEW (toggle) and the
+mobile default (list-first + compact surface card).
+
+=====================================================================
+1. SITE MAP (single document, states addressed by hash so Back works)
+=====================================================================
+- index.html                       surface (default desktop) | list (default mobile, #list)
+  - state: explore                 overview regions + question card at origin
+  - state: consult                 question node + understood/conditions + ask(options) + notes + gaps
+  - state: route                   option lanes on the time axis, chosen route drawn, "?" uncertainty marks
+  - #share                         handover: choose nodes/items to share (lasso or checklist), channel, demo send
+  - #portal                        same surface after demo registration; today's tasks lit on the route
+  - print                          clean linear document (print stylesheet of the list view)
+
+=====================================================================
+2. NAVIGATION MODEL (structural row: pan/zoom canvas + mini-map + list view)
+=====================================================================
+Primary   : the surface itself (drag / wheel / pinch / arrows / +- / 0 = whole map / Tab through nodes)
+Fixed     : top frame  [logo | ATLAS | demo label]............[지도|목록] [저장·인쇄] [상담사와 이야기하기]
+            rulers     top = columns A..J, left = rows 1..8 (the atlas grid; every node has a grid ref)
+            bottom-left: mini-map + zoom (-, %, +, 전체) + grid readout ("D4 · 50%")
+            right     : inspector (desktop) / bottom sheet (mobile) for the focused node
+Utility   : 처음부터 (reset) in list view footer + inspector menu
+Mobile    : list-first; compact surface card on top; "지도 펼치기" opens full surface; tap node -> sheet;
+            composer docked at the bottom, visualViewport-safe
+
+=====================================================================
+3. CONTENT HIERARCHY
+=====================================================================
+First screen   1 question card at centre (h1 + field + 물어보기)   -> the action
+               2 상담사와 이야기하기 (fixed, top-right)             -> human route from screen one
+               3 faint regions at the edges: 분야(top) 과정 종류(left) 도시(right, Australia outline) 시간(bottom axis)
+               4 demo label (top frame + under field)
+After asking   1 question node (student's words) + reply line
+               2 ask node + quick-reply satellites (largest, nearest the card)
+               3 conditions row = what was understood (editable)
+               4 notes column (visa/work routed, cost info, tight timing)   5 gaps (dashed)
+Route          1 time axis 지금 -> 개강 (prep months at 64u/month, course at 22u/month, scale change marked)
+               2 chosen lane (signal colour) through stage nodes   3 alternative lanes, same scale, side by side
+               4 "?" marks on uncertain edges   5 alternative start ghosts when tight   6 life cluster
+
+=====================================================================
+4. FLOWS
+=====================================================================
+J1  type question -> card becomes node; conditions row (졸업자 회계 멜버른 2027.3) ; ask=영어 (satellites)
+    ; warn note (빠듯) ; draft lanes appear (master / grad dip / pathway) ; pick "IELTS 6.5" -> re-route
+    ; drag pin 멜버른 -> 시드니 or edit English 7.0 / start 2027-07 in inspector -> lanes re-rank / hatched zone gone
+J2  parent question -> ask=시작 (1~2월/7월...) -> ask=동반 -> lanes 공립/사립 + 생활 band (homestay|부모 동반)
+J3  nursing question -> ask=시작 -> lanes rank 영어 먼저 first -> English 7.0 -> 바로 입학 first (announced)
+Any -> 저장·인쇄 (no contact) -> 상담사와 이야기하기 -> pick items (lasso / checkboxes, none pre-checked)
+    -> channel + optional demo contact -> demo send (nothing transmitted) -> 포털 미리보기 -> tasks lit
+
+=====================================================================
+5. DESKTOP 1440x900 / EXPLORE
+=====================================================================
++--------------------------------------------------------------------------------------------------+
+|[EduYoung] ATLAS  데모·예시 응답   |                                  [지도|목록] [상담사와 이야기하기]|  (1)
++--A---------B---------C---------D---------E---------F---------G---------H---------I-------------+
+|1        회계      간호      IT       경영      디자인                   .  (Australia outline) .  |
+|2           공학     호스피탈리티    유아교육    사회복지                .   케언즈              .  |
+|3 [영어 과정]                                                          퍼스        브리즈번 o--  |
+|4 [디플로마]          +------------------------------------+                      골드코스트 o--  |
+|5 [학사]              | 호주 유학, 어떤 점이 궁금해요?       |  (2)          애들레이드  시드니 o  |
+|6 [석사·대학원]        | [ 예) 경영학 전공인데 멜버른에서...  ]|                  멜버른 o 캔버라    |
+|7 [중·고등학교]        | 생각이 정리되지 않아도 괜찮아요 [물어보기]|                  호바트 o            |
+|8 [초등학교]          +------------------------------------+                                   |
+|  ---- 시간 ------|지금 2026.12-----2027.03-----2027.07------2028.02------------------------>    |  (3)
+|[minimap][- 50% + 전체]  D4                                         ←↑↓→ 이동 · +/- 확대 · Tab    |  (4)
++--------------------------------------------------------------------------------------------------+
+(1) fixed frame; adviser control always same place   (2) card pinned to world origin, screen-size constant,
+clamps to the edge as a "질문으로" pill when the origin leaves the view   (3) faint regions, vignette at edges;
+details appear on zoom (LOD far/mid/near)   (4) mini-map drag/click, zoom buttons, readout
+
+=====================================================================
+6. DESKTOP / CONSULT + ROUTE (after J1 first turn)
+=====================================================================
+          [대학 졸업자] [회계] [멜버른] [2027.3 시작] [경영 전공]     <- conditions (editable)  (5)
+ [상담사 확인: 비자]     +---------- "경영학과 졸업했는데..." ----------+     [빈 칸: 영어 점수]
+ [일정 주의: 3개월]      | 회계, 멜버른, 2027년 3월로 이해했어요.        |
+                         | [ 이어서 말하기...                 ] [보내기] |
+                         +---------------------------------------------+
+                               [? 영어 점수가 있으면 알려 주세요]           <- ask node        (6)
+                  [IELTS 5.5] [6.0] [6.5] [7.0 이상] [점수 없음]           <- satellites
+ ///past///|지금--------2027.03 개강....(scale change)....................>  axis
+  [과정 비교]   [서류]   [지원]  |   [CoE] [비자?] [출국]                  <- milestones (comb)  (7)
+ [석사  추천 ]----------|=======================-----------? 약 18~24개월      <- chosen lane (signal)
+ [대학원 디플로마]       |=========-----?                                    <- alternative lanes
+ [영어 먼저]             |-?-|==========================-----------?          same scale
+                         [첫 주] [첫 과제] [첫 학기 말]   <- life cluster (상상해 보기)
+(5) every understood fact is a node; click -> inspector with a control; changing it re-routes
+(6) quick replies are nodes to pick; free text still goes to the card   (7) overdue prep sits left of 지금 in
+the hatched past zone: tight timing is visible as space that has already gone
+
+=====================================================================
+7. MOBILE 390x844 (list-first)
+=====================================================================
++------------------------------+
+|[EY] ATLAS 데모   [상담사]     |
++------------------------------+
+| [ compact surface card     ] |  tap -> full-screen surface, tap node -> bottom sheet
+| [ mini map of nodes  펼치기 ] |
+| 호주 유학, 어떤 점이 궁금해요? |
+| 이해한 것 (editable chips)    |
+| 더 알려 주세요 + options      |
+| 경로: ordered stages          |
+| 선택지 비교 / 확인할 것 / 다음 |
+| [저장·인쇄] [상담사에게]       |
++------------------------------+
+| [ 이어서 말하기...    ][보내기]| <- docked, follows visualViewport
++------------------------------+

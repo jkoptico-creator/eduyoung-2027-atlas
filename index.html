@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<title>EduYoung Atlas · 호주 유학 선택지 지도 (데모)</title>
+<meta name="description" content="호주 유학의 도시, 과정, 분야, 일정을 한 장의 지도에 펼쳐 놓고 질문하는 EduYoung 상담 데모예요. 1998년 브리즈번에서 시작한 무료 유학 상담.">
+<meta name="theme-color" content="#0b0e10">
+<link rel="preload" href="vendor/fonts/SUIT-Variable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/MartianMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="icon" href="brand/eduyoung-stacked-core-color.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"EduYoung (Young Education Centre Pty Ltd)","foundingDate":"1998","foundingLocation":{"@type":"Place","name":"Brisbane, Australia"},"description":"한국어를 쓰는 학생과 가족의 호주 유학 상담. 상담과 학교 지원은 무료이고, 도착 후 현지 지원을 해요.","makesOffer":[{"@type":"Offer","price":"0","priceCurrency":"AUD","itemOffered":{"@type":"Service","name":"유학 상담"}},{"@type":"Offer","price":"0","priceCurrency":"AUD","itemOffered":{"@type":"Service","name":"학교 지원 대행"}}]}
+</script>
+</head>
+<body data-view="map" data-mode="explore">
+<a class="skip" href="#list">목록으로 바로 보기</a>
+
+<header class="frame" role="banner">
+  <div class="frame__brand">
+    <img src="brand/eduyoung-inline-reverse.svg" alt="EduYoung" width="128" height="26">
+    <span class="frame__name" aria-hidden="true">ATLAS</span>
+  </div>
+  <p class="frame__demo"><span class="tag">데모</span><span class="frame__demo-text">실제 AI가 아닌 예시 응답이에요</span></p>
+  <nav class="frame__actions" aria-label="보기와 상담">
+    <div class="seg" role="group" aria-label="보기 방식">
+      <button type="button" class="seg__btn" data-view-btn="map" aria-pressed="true">지도</button>
+      <button type="button" class="seg__btn" data-view-btn="list" aria-pressed="false">목록</button>
+    </div>
+    <button type="button" class="btn btn--line" id="printBtn" hidden>저장·인쇄</button>
+    <button type="button" class="btn btn--signal" id="adviserBtn" aria-haspopup="dialog">
+      <span>상담사와 이야기하기</span><small>무료</small>
+    </button>
+  </nav>
+</header>
+
+<main id="surfaceMain" class="surface" aria-label="선택지 지도">
+  <div class="ruler ruler--x" aria-hidden="true"></div>
+  <div class="ruler ruler--y" aria-hidden="true"></div>
+  <!-- question card: pinned to the world origin, constant screen size -->
+  <section class="qcard" id="qcard" aria-labelledby="qTitle">
+    <button type="button" class="qcard__away" id="qAway" tabindex="-1" aria-label="질문으로 돌아가기">
+      <span class="qcard__arrow" aria-hidden="true">↑</span><span>질문으로</span>
+    </button>
+    <div class="qcard__body">
+      <p class="qcard__ref mono" aria-hidden="true">E5 · 여기서 시작</p>
+      <h1 class="qcard__title" id="qTitle">호주 유학, 어떤 점이 궁금해요?</h1>
+      <div class="qcard__thread" id="qThread" hidden></div>
+      <p class="qcard__reply" id="qReply" hidden></p>
+      <form class="composer" id="composer" novalidate>
+        <div class="composer__tokens" id="tokens" aria-live="polite"></div>
+        <label class="sr" for="qInput" id="qLabel">질문</label>
+        <textarea id="qInput" class="composer__input" rows="2" maxlength="600" placeholder="예) 경영학 전공인데 멜버른에서 회계를 공부해 보고 싶어요…" aria-describedby="qHelp qErr"></textarea>
+        <div class="composer__row">
+          <p class="composer__help" id="qHelp">생각이 정리되지 않아도 괜찮아요. 주변의 도시나 분야를 눌러 질문에 넣을 수도 있어요.</p>
+          <button type="submit" class="btn btn--signal composer__send" id="qSend">물어보기</button>
+        </div>
+        <p class="composer__err" id="qErr" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+  <div class="viewport" id="viewport" tabindex="-1" aria-describedby="kbdHelp">
+    <div class="world" id="world">
+      <svg class="edges" id="edges" aria-hidden="true" focusable="false"></svg>
+      <div class="layer" id="layer"></div>
+    </div>
+    <div class="lasso" id="lasso" hidden></div>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+
+
+  <div class="dock" aria-label="지도 조작">
+    <svg class="minimap" id="minimap" viewBox="0 0 240 160" role="img" aria-label="전체 지도 미리보기"></svg>
+    <div class="zoom" role="group" aria-label="확대와 축소">
+      <button type="button" class="zoom__btn" id="zoomOut" aria-label="축소">−</button>
+      <output class="zoom__val mono" id="zoomVal" aria-live="off">50%</output>
+      <button type="button" class="zoom__btn" id="zoomIn" aria-label="확대">+</button>
+      <button type="button" class="zoom__fit" id="zoomFit">전체</button>
+    </div>
+    <p class="dock__ref mono" id="gridRef" aria-hidden="true">E5</p>
+  </div>
+  <p class="kbd mono" id="kbdHelp">← ↑ ↓ → 이동 · + − 확대 · 0 전체 · Tab 항목 · / 질문</p>
+  <div class="toast" id="toast" aria-hidden="true"></div>
+</main>
+
+<noscript><div class="noscript" style="padding:24px;max-width:60ch;color:#fff"><p>EduYoung(Young Education Centre Pty Ltd)은 1998년 브리즈번에서 시작한 호주 유학 상담 회사예요. 대학·대학원, 영어 과정, 조기유학(중·고등학교) 진학을 돕고, 상담과 학교 지원은 무료예요. 이 페이지는 질문을 적으면 유학 계획 초안을 보여 주는 데모로, 자바스크립트가 필요해요.</p></div></noscript>
+<!-- linear list view: same content, also the print document -->
+<main class="list" id="list" aria-label="목록 보기" tabindex="-1">
+  <div class="list__inner" id="listInner"></div>
+</main>
+
+<!-- inspector (desktop panel / mobile bottom sheet) -->
+<aside class="insp" id="insp" aria-labelledby="inspTitle" hidden>
+  <div class="insp__grip" id="inspGrip" aria-hidden="true"><span></span></div>
+  <div class="insp__head">
+    <p class="insp__ref mono" id="inspRef"></p>
+    <h2 class="insp__title" id="inspTitle" tabindex="-1"></h2>
+    <button type="button" class="insp__close" id="inspClose" aria-label="닫기">×</button>
+  </div>
+  <div class="insp__body" id="inspBody"></div>
+</aside>
+
+<!-- handover / portal side panel -->
+<aside class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="panelTitle" hidden>
+  <div class="panel__head">
+    <h2 class="panel__title" id="panelTitle" tabindex="-1"></h2>
+    <button type="button" class="insp__close" id="panelClose" aria-label="닫기">×</button>
+  </div>
+  <div class="panel__body" id="panelBody"></div>
+</aside>
+
+<div class="mdock" id="mdock"><p class="mdock-demo">데모 · 실제 AI가 아닌 예시 응답</p></div>
+<div class="sr" aria-live="polite" id="announcer"></div>
+
+<script src="vendor/ey-engine.js"></script>
+<script src="js/atlas.js"></script>
+</body>
+</html>

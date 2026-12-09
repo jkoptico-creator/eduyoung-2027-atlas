@@ -1,0 +1,142 @@
+[
+ {
+  "id": "J1 asks English",
+  "pass": true,
+  "note": "더 알려 주세요 · F5 영어 점수가 있으면 알려 주세요. 없으면 체감 수준만 골라도 돼요."
+ },
+ {
+  "id": "J1 tight warning visible",
+  "pass": true,
+  "note": "tight=true"
+ },
+ {
+  "id": "J1 plan master/gradcert/pathway",
+  "pass": true,
+  "note": "master:recommended | pathway:possible | gradcert:alternative"
+ },
+ {
+  "id": "engine 1.1.1 IELTS one decimal on node (no double format)",
+  "pass": true,
+  "note": "방금 이해함 영어 IELTS 6.5 F4"
+ },
+ {
+  "id": "tight-timing note once on surface",
+  "pass": true,
+  "note": "warn nodes=1 replies mentioning 빠듯=2"
+ },
+ {
+  "id": "J1 English 7.0 changes result",
+  "pass": true,
+  "note": "master:recommended,pathway:possible,gradcert:alternative -> master:recommended,gradcert:alternative"
+ },
+ {
+  "id": "J1 start 2027-07 removes tight",
+  "pass": true,
+  "note": "tight=false start=2027년 7월"
+ },
+ {
+  "id": "J1 handover preview carries city/field/applicant/timing",
+  "pass": true,
+  "note": "목표 / 멜버른에서 회계 공부 · 2027년 7월 시작 희망 / 현재 상황 / 대학 졸업자 / 분야 / 회계 / 도시 / 멜버른 / 시작 희망 시기 / 2027년 7월 / 영어 / IELTS 7.0 / 학부 전공 / 경영·경제 계열 / 여정표(선택지·비교·일정) / 2개 선택지 / 그려진 경로 / 회계 석사(전문회계 석사 계열)"
+ },
+ {
+  "id": "engine 1.1.1 josa in what-happens-next (카카오톡으로)",
+  "pass": true,
+  "note": "카카오톡으로"
+ },
+ {
+  "id": "J1 portal follows plan (graduate docs, IELTS 7.0 label)",
+  "pass": true,
+  "note": "영어 성적표(IELTS 7.0)"
+ },
+ {
+  "id": "refresh in portal keeps plan + mode",
+  "pass": true,
+  "note": "mode=portal goal=멜버른에서 회계 공부 · 2027년 7월 시작 희망"
+ },
+ {
+  "id": "J2 parent parse + asks start",
+  "pass": true,
+  "note": "{\"city\":\"goldcoast\",\"field\":\"secondary\",\"applicant\":\"parent\",\"child\":{\"grade\":{\"stage\":\"중\",\"n\":2,\"ko\":\"중학교 2학년\"}}}"
+ },
+ {
+  "id": "J2 then asks accompany",
+  "pass": true,
+  "note": "더 알려 주세요 · F5 자녀 혼자 지내나요, 부모 한 분이 함께 지내나요?"
+ },
+ {
+  "id": "J2 plan state/independent/living",
+  "pass": true,
+  "note": "state:recommended | independent:alternative | living:living"
+ },
+ {
+  "id": "J2 handover carries child grade + city",
+  "pass": true,
+  "note": "목표 / 골드코스트에서 중·고등학교 유학 · 2027년 7월 시작 희망 / 현재 상황 / 학부모 / 분야 / 중·고등학교 / 도시 / 골드코스트 / 시작 희망 시기 / 2027년 7월 / 자녀 학년 / 중학교 2학년 / 거주 방식 / 자녀 단독(홈스테이 등) / 여정표(선택지·비교·일정) / 3개 선택지 / 그려진 경로 / 공립학교 국제학생 프로그램"
+ },
+ {
+  "id": "J2 portal shows school documents",
+  "pass": true,
+  "note": "자녀 여권 사본"
+ },
+ {
+  "id": "J3 asks start",
+  "pass": true,
+  "note": "더 알려 주세요 · F5 언제쯤 시작하고 싶어요? 대략적인 시기만 알려 주면 그때부터 거꾸로 준비 일정을 잡아 볼게요."
+ },
+ {
+  "id": "J3 영어 먼저 first",
+  "pass": true,
+  "note": "pathway:recommended | direct:possible | diploma:alternative"
+ },
+ {
+  "id": "J3 IELTS 7.0 flips to 바로 입학",
+  "pass": true,
+  "note": "direct:recommended | pathway:possible | diploma:alternative"
+ },
+ {
+  "id": "empty input inline error",
+  "pass": true,
+  "note": "질문을 적거나 주변의 도시·분야를 골라 주세요."
+ },
+ {
+  "id": "vague opener asks field",
+  "pass": true,
+  "note": "더 알려 주세요 · F5 어떤 공부를 생각하고 있어요? 정하지 않았다면 큰 분야만 골라도 돼요."
+ },
+ {
+  "id": "undecided field moves on (no loop)",
+  "pass": true,
+  "note": "더 알려 주세요 · F5 마음에 둔 도시가 있어요? 없으면 오른쪽 도시들을 둘러보고 골라도 돼요."
+ },
+ {
+  "id": "visa/work routed",
+  "pass": true,
+  "note": "qfa=1"
+ },
+ {
+  "id": "human now: adviser ringed",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "id": "long question (231 chars) parsed, card stays in viewport",
+  "pass": true,
+  "note": "profile={\"cityCandidates\":[\"melbourne\",\"sydney\"],\"field\":\"it\",\"applicant\":\"professional\",\"start\":{\"year\":2028,\"month\":2},\"english\":{\"test\":\"IELTS\",\"score\":6.5,\"level\":\"mid\"},\"budgetConcern\":true} card bottom=507"
+ },
+ {
+  "id": "rapid repeat counted once",
+  "pass": true,
+  "note": "added=2"
+ },
+ {
+  "id": "200% (720x450) no h-overflow",
+  "pass": true,
+  "note": "scrollWidth=720"
+ },
+ {
+  "id": "reduced motion: plan drawn, no running animations",
+  "pass": true,
+  "note": "running anims=0"
+ }
+]

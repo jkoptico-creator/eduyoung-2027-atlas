@@ -1,0 +1,254 @@
+[
+ {
+  "id": "J1.1 parse + asks English",
+  "pass": true,
+  "evidence": "d-midchat.png",
+  "note": "profile={\"city\":\"melbourne\",\"field\":\"accounting\",\"applicant\":\"graduate\",\"start\":{\"year\":2027,\"month\":3},\"priorDegree\":\"business\"} satellites=IELTS 5.5/IELTS 6.0/IELTS 6.5/IELTS 7.0 이상/점수 없음"
+ },
+ {
+  "id": "J1.2 tight-timing warning",
+  "pass": true,
+  "evidence": "d-midchat.png",
+  "note": "tight=true alternatives=2027년 7월, 2028년 2월 warnNodes=1"
+ },
+ {
+  "id": "J1.3 draft plan: master / grad dip / pathway",
+  "pass": true,
+  "evidence": "d-midchat.png",
+  "note": "pathway:recommended | master:possible | gradcert:alternative"
+ },
+ {
+  "id": "J1.4 answer via satellite node re-routes",
+  "pass": true,
+  "evidence": "board-d-itinerary.png",
+  "note": "top=master:recommended lanes=3"
+ },
+ {
+  "id": "J1.5 English 7.0 changes the result",
+  "pass": true,
+  "evidence": "d-j1-english7.png",
+  "note": "before=master:recommended | pathway:possible | gradcert:alternative after=master:recommended | gradcert:alternative"
+ },
+ {
+  "id": "J1.6 start 2027-07 removes tight timing",
+  "pass": true,
+  "evidence": "d-j1-july.png",
+  "note": "start=2027년 7월 tight=false overdue prep nodes 4 -> 1, warning note removed"
+ },
+ {
+  "id": "J1.7 drag city pin Melbourne -> Sydney re-routes",
+  "pass": true,
+  "evidence": "d-j1-citydrag.png",
+  "note": "시드니에서 회계 공부 · 2027년 7월 시작 희망"
+ },
+ {
+  "id": "J1.8 list view carries the same itinerary",
+  "pass": true,
+  "evidence": "d-list-j1.png",
+  "note": "list sections present"
+ },
+ {
+  "id": "J1.9 save/print before contact details",
+  "pass": true,
+  "evidence": "print-j1.pdf, d-print-preview.png",
+  "note": "print stylesheet rendered with no contact info entered"
+ },
+ {
+  "id": "J1.10 handover: nothing pre-shared",
+  "pass": true,
+  "evidence": "d-handover.png",
+  "note": "9 items, 0 checked"
+ },
+ {
+  "id": "J1.11 lasso selects nodes to share; preview shows exactly that",
+  "pass": true,
+  "evidence": "d-handover.png",
+  "note": "checked after lasso=5 preview=현재 상황 / 대학 졸업자 / 분야 / 회계 / 도시 / 멜버른 / 시작 희망 시기 / 2027년 7월 / 영어 / IELTS 7.0 / 여정표(선택지·비교·일정) / 2개 선택지 / 그려진 경로 / 회계 석사(전문회계 석사 계열)"
+ },
+ {
+  "id": "J1.12 demo send: notice + what happens next, nothing transmitted",
+  "pass": true,
+  "evidence": "d-handover-sent.png",
+  "note": "notice shown"
+ },
+ {
+  "id": "J1.13 portal: tasks lit on the surface; one task done",
+  "pass": true,
+  "evidence": "d-portal.png",
+  "note": "lit before=3 after=1 decided=master"
+ },
+ {
+  "id": "J1.14 city/field/applicant/timing carry through to handover and portal",
+  "pass": true,
+  "evidence": "d-portal.png",
+  "note": "portal docs follow applicant=graduate; preview has city+start"
+ },
+ {
+  "id": "E.back/refresh mid-flow keeps the plan",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "mode after back=share, after reload goal=멜버른에서 회계 공부 · 2027년 7월 시작 희망"
+ },
+ {
+  "id": "E.keyboard pan/zoom/focus order",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "cam {\"x\":136,\"y\":239.1818181818182,\"s\":0.5} -> {\"x\":416,\"y\":239.1818181818182,\"s\":0.675} focus after Tab: cond:applicant"
+ },
+ {
+  "id": "E.no console errors (J1 desktop)",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "none"
+ },
+ {
+  "id": "J2.1 parent parse + asks start timing",
+  "pass": true,
+  "evidence": "d-j2-1.png",
+  "note": "더 알려 주세요 · F5 자녀가 언제쯤 학교를 시작하면 좋을까요? 호주 학년은 보통 1월 말~2월 초에 시작해요(학교 확인 필요)."
+ },
+ {
+  "id": "J2.2 then asks accompany/homestay",
+  "pass": true,
+  "evidence": "d-j2-2.png",
+  "note": "더 알려 주세요 · F5 자녀 혼자 지내나요, 부모 한 분이 함께 지내나요?"
+ },
+ {
+  "id": "J2.3 plan: state / independent / living option",
+  "pass": true,
+  "evidence": "d-j2-plan.png",
+  "note": "공립학교 국제학생 프로그램 | 사립학교(독립·가톨릭 계열) | 홈스테이(학교·기관 배정)"
+ },
+ {
+  "id": "J2.4 accompany edit swaps living option",
+  "pass": true,
+  "evidence": "d-j2-accompany.png",
+  "note": "공립학교 국제학생 프로그램 | 사립학교(독립·가톨릭 계열) | 부모 동반 거주"
+ },
+ {
+  "id": "E.no console errors (J2)",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "none"
+ },
+ {
+  "id": "J3.1 asks start",
+  "pass": true,
+  "evidence": "d-j3-1.png",
+  "note": "더 알려 주세요 · F5 언제쯤 시작하고 싶어요? 대략적인 시기만 알려 주면 그때부터 거꾸로 준비 일정을 잡아 볼게요."
+ },
+ {
+  "id": "J3.2 plan ranks 영어 먼저 first",
+  "pass": true,
+  "evidence": "d-j3-plan.png",
+  "note": "pathway:recommended | direct:possible | diploma:alternative"
+ },
+ {
+  "id": "J3.3 IELTS 7.0 flips to 바로 입학 (announced)",
+  "pass": true,
+  "evidence": "d-j3-flip.png",
+  "note": "direct:recommended | pathway:possible | diploma:alternative toast=먼저 볼 길이 ‘영어 먼저’에서 ‘바로 입학’으로 바뀌었어요."
+ },
+ {
+  "id": "E.no console errors (J3)",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "none"
+ },
+ {
+  "id": "E.vague opener asks field with options",
+  "pass": true,
+  "evidence": "d-vague.png",
+  "note": "하나씩 같이 골라요. 아래 질문 하나만 답해 주세요."
+ },
+ {
+  "id": "E.undecided answer does not loop",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "분야는 천천히 정해도 돼요. 위쪽 분야를 둘러보다가 하나를 눌러 보세요. / next ask: 더 알려 주세요 · F5 마음에 둔 도시가 있어요? 없으면 오른쪽 도시들을 둘러보고 골라도 돼요."
+ },
+ {
+  "id": "E.localStorage cleared -> clean first screen",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "explore state"
+ },
+ {
+  "id": "E.visa/work question routed, never answered",
+  "pass": true,
+  "evidence": "d-visa.png",
+  "note": "route notes=2 qfa=[\"졸업하고 비자 받을 수 있나요? 알바도 가능해요?\"]"
+ },
+ {
+  "id": "E.\"I want a person now\" highlights the fixed adviser control",
+  "pass": true,
+  "evidence": "d-human.png",
+  "note": "adviser control ringed + human note"
+ },
+ {
+  "id": "E.empty input shows inline error",
+  "pass": true,
+  "evidence": "d-empty.png",
+  "note": "질문을 적거나 주변의 도시·분야를 골라 주세요."
+ },
+ {
+  "id": "E.rapid repeat sends counted once",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "messages added=2"
+ },
+ {
+  "id": "E.long Korean question (208 chars)",
+  "pass": true,
+  "evidence": "d-long.png",
+  "note": "profile={\"cityCandidates\":[\"melbourne\",\"sydney\"],\"field\":\"it\",\"applicant\":\"professional\",\"start\":{\"year\":2028,\"month\":2},\"budgetConcern\":true} ask=더 알려 주세요 · F5 멜버른과 시드니 중에 고민 중이군요. 어느 도시로 먼저 여정표를 만들까요? 나중에 바꿔서 비교할 수 있어요."
+ },
+ {
+  "id": "E.no console errors (edge)",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "none"
+ },
+ {
+  "id": "M.390 itinerary list-first, no horizontal overflow",
+  "pass": true,
+  "evidence": "board-m-itinerary.png",
+  "note": "scrollWidth=390"
+ },
+ {
+  "id": "M.tap node -> bottom sheet",
+  "pass": true,
+  "evidence": "m-sheet.png",
+  "note": "sheet visible=true"
+ },
+ {
+  "id": "E.no console errors (mobile)",
+  "pass": true,
+  "evidence": "n/a",
+  "note": "none"
+ },
+ {
+  "id": "M.keyboard-safe composer at 390x500",
+  "pass": true,
+  "evidence": "m-chat-keyboard.png",
+  "note": "input bottom=490"
+ },
+ {
+  "id": "M.360 no horizontal overflow",
+  "pass": true,
+  "evidence": "m360-itinerary.png",
+  "note": "scrollWidth=360"
+ },
+ {
+  "id": "E.200% zoom (720x450 CSS px): map controls + list usable",
+  "pass": true,
+  "evidence": "d-zoom200-map.png, d-zoom200-list.png",
+  "note": "scrollWidth=720"
+ },
+ {
+  "id": "E.prefers-reduced-motion: same content, no bloom/draw",
+  "pass": true,
+  "evidence": "d-reduced.png",
+  "note": "animating elements=0"
+ }
+]
